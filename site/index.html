@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101516" />
+    <meta name="description" content="面向初学者的 Codex CLI 沉浸式快速入门教程。" />
+    <meta property="og:title" content="Codex CLI 快速入门" />
+    <meta property="og:description" content="从安装、交互到权限管理的沉浸式自学教程。" />
+    <meta property="og:image" content="assets/og.png" />
+    <title>Codex CLI 快速入门</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <div class="shell">
+      <aside class="sidebar" aria-label="教程导航">
+        <a class="brand" href="#top" aria-label="回到教程开头">
+          <span class="brand-mark">C</span>
+          <span>CODEX / CLI</span>
+        </a>
+        <div class="side-label">学习路径</div>
+        <nav id="toc" class="toc"></nav>
+        <div class="side-bottom">
+          <a href="codex-cli-quickstart.md" download>下载 Markdown 原文</a>
+          <p>为初次使用 Codex CLI 的你准备。</p>
+        </div>
+      </aside>
+
+      <main id="top" class="main-content">
+        <header class="hero">
+          <p class="eyebrow">从零开始 · 自主掌握</p>
+          <h1>Codex CLI<br /><em>快速入门</em></h1>
+          <p class="hero-copy">一份为初学者设计的完整教程。读懂工具、建立习惯，再开始真正的协作。</p>
+          <div class="hero-meta">
+            <span>中文教程</span><span aria-hidden="true">•</span><span id="section-count">7 个章节</span>
+          </div>
+          <a class="start-reading" href="#tutorial">开始阅读 <span aria-hidden="true">↓</span></a>
+        </header>
+
+        <section id="tutorial" class="tutorial" aria-label="教程正文">
+<h1 id="codex-cli-快速入门">Codex CLI 快速入门</h1>
+<blockquote>
+<p>面向已经会使用 ChatGPT、但第一次使用 Codex CLI
+的读者。模型列表、斜杠命令和实验功能会随 CLI
+版本、账户和工作区策略变化；本文以你界面实际显示的信息为准。</p>
+</blockquote>
+<h2 id="1-什么是-codex-cli">1. 什么是 Codex CLI</h2>
+<p>ChatGPT网页版能回答问题；Codex
+是运行在你电脑的Agent。除了对话，它还能在你授权的范围内读取文件、修改代码、运行命令和调用工具，是实实在在的生产力AI。</p>
+<p>常见使用入口有三种：</p>
+<h3 id="codex-应用内置于chatgpt的桌面端app">Codex
+应用（内置于chatgpt的桌面端app）</h3>
+<p><img src="assets/images/01-codex-app.png" alt="Codex 应用界面" /></p>
+<h3 id="codex-ide-扩展">Codex IDE 扩展</h3>
+<p><img src="assets/images/02-codex-ide-extension.png"
+alt="Codex IDE 扩展界面" /></p>
+<h3 id="codex-cli">Codex CLI</h3>
+<p><img src="assets/images/03-codex-cli.png" alt="Codex CLI 界面" /></p>
+<h3 id="为什么推荐优先掌握-cli">为什么推荐优先掌握 CLI</h3>
+<p>这里的建议不是说 Codex CLI 必然优于桌面应用或 IDE
+扩展，而是它更容易融入已经成熟的开发习惯。对于经常在本机、IDE
+和远程服务器之间切换的人来说，CLI
+能提供一套更统一、也更灵活的协作方式。</p>
+<h4 id="1-不必适应一套全新的开发逻辑">1. 不必适应一套全新的开发逻辑</h4>
+<p>Codex 应用采用的是一种新的交互方式：用户主要负责对话，Agent
+倾向于承担更完整的项目操作。这样的体验很简洁，但也意味着用户需要适应“在应用中与
+Agent 协作”的新工作流。</p>
+<p>CLI 的方式更贴近已有习惯：仍然在 IDE
+中浏览项目、阅读文件、查看图形界面和手动修改关键细节；同时在终端中把明确的任务交给
+Codex。使用 AI 并不要求放弃原来的工具链。</p>
+<h4 id="2-充分利用-ide-对项目的清晰展示">2. 充分利用 IDE
+对项目的清晰展示</h4>
+<p>IDE
+不只是写代码的地方，也是一种经过长期打磨的信息组织界面。文件树、搜索、代码跳转、多个编辑器标签页、图形化
+Git
+视图，以及对文档、图片和配置文件的展示，都能帮助我们快速理解一个项目。</p>
+<p>因此，使用 CLI 时可以形成自然的分工：IDE
+负责“看清项目、定位细节和必要时手动编辑”，Codex CLI
+负责“执行任务、运行命令、修改文件和验证结果”。这种方式同样适用于内容生产、数据分析或文档整理，并不只局限于代码开发。</p>
+<h4 id="3-可以在细粒度控制与全权委托之间切换">3.
+可以在细粒度控制与全权委托之间切换</h4>
+<p>CLI 不会强迫你只采用一种参与方式。你可以细粒度地参与：在 IDE
+中打开具体文件或选中一段内容，再让 Codex
+解释、修改或审查；也可以粗粒度地下达一个边界清楚的任务，让 Agent
+在工作区中持续实施、运行测试并汇报结果。</p>
+<p>也就是说，用户可以随时决定自己介入到什么程度：重要设计和关键改动由自己紧密把关，重复性或边界明确的工作则可以更大胆地交给
+Agent。这种参与度的切换是 CLI 的重要优势。</p>
+<h4 id="4-本机与服务器可以使用相同逻辑">4.
+本机与服务器可以使用相同逻辑</h4>
+<p>很多开发、计算或内容处理任务最终会运行在 Linux
+服务器上。服务器往往没有完整桌面环境，但通常可以通过 SSH
+使用终端，并可借助 VS Code Remote 等方式浏览项目。</p>
+<p>无论在本机还是远程服务器，都可以沿用“VS Code（或其他 IDE）查看项目 +
+Codex CLI
+在终端协作”的组合。工具界面、命令习惯和任务流程基本一致，不会因为换到服务器就被迫切换到完全不同的工作体验。</p>
+<h4 id="5-多会话与多项目更灵活">5. 多会话与多项目更灵活</h4>
+<p>IDE 中的对话通常聚焦于当前编辑器会话；CLI
+则可以在不同终端中进入不同目录，同时启动多个独立的 Codex
+会话。例如：</p>
+<ul>
+<li>一个会话负责实现主功能；</li>
+<li>一个会话负责查资料、比较方案或复现问题；</li>
+<li>一个会话负责测试、审查或处理另一个项目。</li>
+</ul>
+<p>每个会话都有自己的工作目录和上下文，因此可以按任务划分，而不是把所有内容塞进同一个对话。这对多项目协作和复杂任务尤其有帮助。</p>
+<blockquote>
+<p><strong>小结</strong>：CLI 的核心价值是让你保留 IDE
+的项目视图和已有工作习惯，同时按需要在“自己精细参与”和“把任务交给 Agent
+持续执行”之间自由切换；而且这套方式能从本机自然延续到远程服务器和多个项目。</p>
+</blockquote>
+<h2 id="2-安装与启动">2. 安装与启动</h2>
+<p>安装 Codex CLI：</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> @openai/codex</span></code></pre></div>
+<p>检查安装是否成功：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span> <span class="at">--version</span></span></code></pre></div>
+<p>进入项目目录后启动：</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/your-project</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span></span></code></pre></div>
+<video controls width="100%">
+  <source src="assets/media/start-codex.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/start-codex.mp4">启动 Codex 演示视频</a>。
+</video>
+
+<h2 id="3-基本交互">3. 基本交互</h2>
+<h3 id="工作目录与对话">工作目录与对话</h3>
+<p>可以把 Codex CLI
+理解为“绑定在项目目录上的聊天助手”：你用自然语言描述任务，它根据权限查看文件、提出计划、执行命令或修改内容。重要操作前应阅读它的计划和即将执行的命令。</p>
+<h3
+id="选择模型与推理强度model">选择模型与推理强度：<code>/model</code></h3>
+<p>在交互界面输入
+<code>/model</code>，可以查看当前会话可选的模型与推理选项。具体项目取决于账号和版本。</p>
+<video controls width="100%">
+  <source src="assets/media/model.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/model.mp4">模型与推理强度演示视频</a>。
+</video>
+
+<p>刚开始不用被一长串选项吓到。这里其实只需要理解两件事：<strong>模型型号</strong>，以及<strong>推理强度</strong>。</p>
+<h4 id="模型型号相当于选哪个脑子">模型型号：相当于选哪个“脑子”</h4>
+<p>可以先只在 GPT‑5.6 系列的三个型号里选：<strong>Sol、Terra 和
+Luna</strong>。简单理解，型号主要决定它能处理多复杂的问题、考虑得有多周到，以及知识和能力的广度。</p>
+<ul>
+<li><strong>Sol</strong>：能力最强，适合需要认真判断、比较方案或做关键决策的任务。</li>
+<li><strong>Terra</strong>：日常开发的主力选择，适合目标比较明确的功能开发、修
+Bug 和补测试。</li>
+<li><strong>Luna</strong>：适合更简单、边界更清楚的日常任务；如果你的菜单中提供该型号，可以把它理解为更轻量的选择。</li>
+</ul>
+<p>不用纠结每个型号的技术细节。你只要记住：任务越重要、越不确定、越需要考虑周全，就越应该往
+Sol 靠；任务越明确、越常规，就可以用 Terra 或 Luna。</p>
+<h4
+id="推理强度相当于让它想多久想多深">推理强度：相当于让它想多久、想多深</h4>
+<p>同一个模型还可以选择不同推理强度。可以把它想成一个人做题：多花一点时间思考，通常更容易把问题想全、把细节处理好；代价是回复会慢一些，额度消耗也会更多。</p>
+<ul>
+<li><strong>low</strong>：适合非常简单的查询或小修改。</li>
+<li><strong>middle</strong>：速度和质量比较平衡，适合大多数日常任务。</li>
+<li><strong>high</strong>：让它更认真推理，适合方案设计、关键判断、复杂
+Bug 和重要审查。</li>
+</ul>
+<h4 id="max-和-ultra不要默认选择"><code>max</code> 和
+<code>ultra</code>：不要默认选择</h4>
+<p><code>max</code> 和 <code>ultra</code>
+都是更高的推理档位，意味着更长的等待时间和更多的额度消耗。日常任务通常不需要一开始就选它们，先从
+<code>middle</code> 或 <code>high</code> 开始更合适。</p>
+<ul>
+<li><strong>max</strong>：可以理解为“让一个 Agent
+再多花时间探索和验证”。它适合 <code>xhigh</code>
+仍然没有把问题想清楚的高难任务；官方并没有将它定义为自动并行多个
+Agent。</li>
+<li><strong>ultra</strong>：除了最高推理外，还可能把能够拆分的工作主动交给多个子
+Agent
+并行处理，再汇总结果。例如分别检查代码、测试和安全风险。这样做有时能更快、更全面，但多个子
+Agent
+会带来额外上下文和推理用量，额度消耗可能明显增加，甚至在任务被充分拆分时接近成倍增加。</li>
+</ul>
+<p>所以可以采用一个简单顺序：<strong>先用 <code>middle</code> 或
+<code>high</code>；只有在任务确实很难、<code>high</code> 不够，才考虑
+<code>max</code>；只有任务能拆成几个相对独立的部分、并且质量比速度和额度更重要时，再考虑
+<code>ultra</code>。</strong></p>
+<h4 id="直接照着选就行">直接照着选就行</h4>
+<ul>
+<li><strong>要做决策、规划方案，或需要特别谨慎地判断</strong>：选
+<strong>Sol + high</strong>。</li>
+<li><strong>日常开发，功能目标和修改范围都比较明确</strong>：选
+<strong>Terra 或 Luna + middle / high</strong>，通常已经够用。</li>
+<li><strong>只是问一个小问题、查文件或改很少的内容</strong>：可以先选更轻量的型号或较低推理强度。</li>
+<li><strong>复杂任务已经用 <code>high</code> 仍不够</strong>：再尝试
+<code>max</code>；不要把它当作日常默认档位。</li>
+<li><strong>任务可拆成多个独立方向，且质量优先</strong>：才考虑
+<code>ultra</code>，并预期额度消耗会显著上升。</li>
+</ul>
+<p>实际使用中不需要一开始就开到最高。如果它做不出来、完成质量不够好，或者明显没有把问题想周全，再补充上下文，并把推理强度调高，必要时换到更强的型号。</p>
+<p>额度方面，可以粗略记为：<strong>Sol 的额度消耗速度约是 Terra 的 2
+倍、Luna 的 5
+倍</strong>。这只是帮助你快速作取舍的经验值，具体额度与界面显示仍以你的账号为准。</p>
+<h3 id="连接-ideide">连接 IDE：<code>/ide</code></h3>
+<video controls width="100%">
+  <source src="assets/media/cli.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/cli.mp4">IDE 连接演示视频</a>。
+</video>
+
+<p>在支持的 IDE 集成已连接时，可用 <code>/ide</code>
+查看或调整连接状态。启用后，Codex
+知道你打开了什么文件，选中了哪些位置（仅支持IDE原生支持的文件类型，比如文本文件和代码文件，不支持pdf、pptx、word等文件）。</p>
+<h2 id="4-会话管理与上下文">4. 会话管理与上下文</h2>
+<p>简单来说，会话是绑定在一个特定的文件夹里面的。在这个文件夹里面新建会话，就相当于在
+ChatGPT 里面新建聊天。</p>
+<video controls width="100%">
+  <source src="assets/media/session.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/session.mp4">会话管理演示视频</a>。
+</video>
+
+<video controls width="100%">
+  <source src="assets/media/side.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/side.mp4">Side 会话演示视频</a>。
+</video>
+
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>罗列历史会话</td>
+<td><code>/resume</code></td>
+<td>罗列当前文件夹中已有的会话（聊天），选择并且进入</td>
+</tr>
+<tr>
+<td>命名会话</td>
+<td><code>/rename</code></td>
+<td>用任务命名，例如“修复登录超时”。</td>
+</tr>
+<tr>
+<td>整理已有会话</td>
+<td><code>/archive</code>、<code>codex unarchive &lt;id&gt;</code>、<code>/delete</code>
+或 <code>codex delete &lt;id&gt;</code></td>
+<td>归档会话会从常用列表移走，之后可以恢复；删除会话不可恢复。</td>
+</tr>
+<tr>
+<td>创建新会话</td>
+<td><code>/new</code> 或 <code>/fork</code></td>
+<td>两者都会创建新会话。<code>/new</code>
+是干净上下文，适合完全独立的新任务；<code>/fork</code>
+会带上此前讨论的上下文，适合在原任务上分出另一条方案。临时想问问题，但是不想污染主线，那么可以使用<code>/side</code>。（错误发送消息可以双击<code>esc</code>进行消息会滚）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="status-与-compact"><code>/status</code> 与
+<code>/compact</code></h3>
+<p>前面我们说过，模型的型号和推理强度会影响我们的消耗速度。除此之外，还有以下几个因素也会影响我们的消耗速度：</p>
+<ol type="1">
+<li>上下文长度：在当前对话框中，对话的上下文长度越长，消耗的额度就越快。</li>
+<li>缓存机制与活跃期：如果长时间不给模型发送消息（一般 30
+分钟以上），系统可能会触发缓存清理。此时再次发送消息，额度消耗会非常大。这是因为超过了
+30
+分钟没有发送新消息，系统会认为用户已不再活跃，从而清理缓存。下次重新发送消息时，服务需要重新启动并把上下文重新填充到计算卡中，此时的价格将是活跃期间对话的
+10 倍。</li>
+</ol>
+<p><code>/status</code> 用来查看当前会话消耗额度和上下文使用情况。</p>
+<p><code>/compact</code> 对历史对话进行上下文压缩和摘要。</p>
+<h3 id="更省-token也更稳定的习惯">更省 token、也更稳定的习惯</h3>
+<h4 id="1-一个会话只处理一个主题">1. 一个会话只处理一个主题</h4>
+<p>不要把所有需求都扔进同一个会话。每个会话最好有一个明确主题，例如“修复登录超时”或“为订单页增加日期筛选”。</p>
+<p>原因有两个：</p>
+<ul>
+<li><strong>主题混杂容易误判。</strong> 当修
+Bug、设计新功能、讨论架构和临时提问全部堆在一起时，模型容易把旧任务的背景带到新任务里。</li>
+<li><strong>上下文太长会拖慢推理。</strong>
+无关代码、日志和旧结论都会占用上下文，让后面的任务更慢、也更容易失焦。</li>
+</ul>
+<p>所以，当前任务结束后，下一个任务如果与前文无关，就直接用
+<code>/new</code>
+开新会话；如果有一定关联，但前文已经很长，就先把关键信息整理好，再运行
+<code>/compact</code> 压缩后继续。</p>
+<h4 id="2-一个多轮会话里尽量不要切换模型型号">2.
+一个多轮会话里，尽量不要切换模型型号</h4>
+<p>在已经进行了多轮讨论、读文件和执行任务之后，保持同一个<strong>模型型号</strong>。推理强度可以按任务需要调整。</p>
+<p>切换型号，此前会话可利用的缓存无法继续复用，额度消耗，再次发送消息计算需要冷启动，导致额度飙升。</p>
+<h4 id="3-要离开较久时先交接再压缩">3. 要离开较久时：先交接，再压缩</h4>
+<p>如果预计会离开较长时间，例如超过约 30
+分钟，又希望回来后继续同一个任务，不要直接把会话晾在那里。先让 Codex
+写一份交接说明，再运行 <code>/compact</code>。</p>
+<p>可以直接这样说：</p>
+<pre class="text"><code>我会离开一段时间。请写一份交接说明给下一个agent足够的上下文。</code></pre>
+<p>收到交接说明后再运行
+<code>/compact</code>。回来后先读这份交接内容，再继续对话即可。这里把“30
+分钟”作为社区中常用的保守阈值；重点是离开前把关键状态保存下来，而不是依赖会话自己记住所有细节。</p>
+<h4 id="4-复杂长任务使用两个窗口的codex一个对接一个执行">4.
+复杂长任务使用两个窗口的codex：一个对接，一个执行</h4>
+<p><img src="assets/images/paln-exe.png"
+alt="复杂长任务的双窗口 Codex 工作流" /></p>
+<p>简单调整可以在一个会话中完成；但面对复杂、时间长的开发任务，推荐使用两个终端窗口（或两个独立
+Agent 会话）。</p>
+<ol type="1">
+<li><strong>对接窗口</strong>：负责和你交流，澄清需求、比较方案、明确边界与验收标准。</li>
+<li><strong>写交接文档</strong>：需求对齐后，让它把计划写成真实文件，例如
+<code>docs/plans/add-login.md</code>。文档至少写清
+Goal、Context、Constraints、Plan 和 Done when。</li>
+<li><strong>执行窗口</strong>：新开一个 Agent
+会话，把这份开发文档交给它，让它阅读项目规则后专注实施、运行测试、修复问题并汇报结果。</li>
+</ol>
+<p>这样做的好处是：第一个窗口保留“为什么这样做”的讨论和决策；第二个窗口只处理代码、命令和测试，不必背着整段讨论历史干活。上下文更集中，也更容易在完成后独立审核。更完整的三角色工作流见：<a
+href="../note2/advanced-codex-workflow.md">进阶使用习惯：规划、开发与独立审核</a>。</p>
+<h4 id="5额度紧凑的用户不建议使用-fast">5：额度紧凑的用户不建议使用
+<code>/fast</code></h4>
+<h2 id="5-权限管理">5. 权限管理</h2>
+<p>使用 <code>/permissions</code>
+前，先分清两个概念：<strong>安全边界</strong>与<strong>审批</strong>。</p>
+<ul>
+<li><strong>安全边界</strong>回答的是：Codex
+默认能看到哪里、能改哪里、能不能联网、能跑哪些命令而不需要审批。</li>
+<li><strong>审批</strong>回答的是：当 Codex
+想越过这个边界时，是由你决定、由另一个 AI 审查，还是不需要审批。</li>
+</ul>
+<p>这样看权限就不会把“它能做什么”和“谁同意它做”混在一起。</p>
+<h3
+id="默认安全边界没有特别设置的前提下不需要你批准的操作">默认安全边界（没有特别设置的前提下，不需要你批准的操作）</h3>
+<p>权限边界可以从三方面理解：</p>
+<ol type="1">
+<li><p><strong>文件读取与修改</strong></p>
+<ul>
+<li><strong>读取</strong>：Codex
+可以读取当前用户有读取权限的文件。也就是说，只要你能看见的文件，他都能看见。</li>
+<li><strong>修改</strong>：可在当前工作区（以及被明确加入的可写目录）中创建、修改和删除文件。</li>
+<li><strong>越界时</strong>：若要修改工作区以外的文件，他会申请批准。</li>
+</ul></li>
+<li><p><strong>联网与下载</strong></p>
+<ul>
+<li><strong>内置 Web Search</strong>：这是 Codex
+提供的搜索工具，通常可直接使用；它与让终端命令自行联网是两回事。</li>
+<li><strong>终端中的联网操作</strong>：例如
+<code>git clone</code>、<code>npm install</code>、<code>pip install</code>、下载数据或模型、调用外部
+API，都会通过命令访问网络。它们不属于上面的内置搜索，需要申请批准。</li>
+</ul></li>
+<li><p><strong>运行命令与资源使用</strong></p>
+<ul>
+<li><strong>工作区内的常规命令</strong>：例如运行测试、格式化代码、编译项目或查看
+Git 状态，通常可以直接执行。</li>
+<li><strong>会影响工作区外的命令</strong>：例如把文件写到其他目录、修改系统配置，或命令本身需要联网时，会触发批准。</li>
+<li><strong>额外计算资源</strong>：若任务要使用
+GPU、启动长期服务或占用大量计算资源，他也会申请批准。</li>
+</ul></li>
+</ol>
+<p>可以把这套机制记成一句话：<strong>工作区内正常干活；要改工作区外、要用终端联网、要动额外资源时，先过审批。</strong></p>
+<h3 id="1-在对话中临时调整permissions">1.
+在对话中临时调整：<code>/permissions</code></h3>
+<p>在 Codex 对话中输入
+<code>/permissions</code>，可以在任务开始前或进行中切换“谁来处理越界请求”。它不要求你重启
+Codex，也不要求先记住复杂的启动命令。</p>
+<table>
+<thead>
+<tr>
+<th>选择</th>
+<th>安全边界是否还在</th>
+<th>谁处理越界请求</th>
+<th>你实际获得的控制感</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ask for approval</strong></td>
+<td><strong>还在。</strong>
+仍然是“工作区内正常干活；工作区外修改、终端联网和额外资源使用要越界”。</td>
+<td><strong>你本人。</strong> Codex
+会展示要执行的命令、访问的位置或申请扩大的范围；你逐次批准或拒绝。</td>
+<td>你是审批者</td>
+</tr>
+<tr>
+<td><strong>Approve for me</strong></td>
+<td><strong>还在。</strong> 它并没有获得工作区外的无限权限。</td>
+<td><strong>自动审查的 AI。</strong> 当 Codex 需要越界时，另一个 AI
+按风险规则审查该请求，而不是直接放行。</td>
+<td>减少反复点确认，但仍有边界；它不是“AI 想做什么都可以”。</td>
+</tr>
+<tr>
+<td><strong>Full Access</strong></td>
+<td><strong>不在。</strong> 常规的工作区文件限制和联网限制被解除。</td>
+<td><strong>不需要常规审批。</strong></td>
+<td>Codex
+可按当前用户的系统权限读写工作区外文件、运行命令并联网。只有在隔离环境中且你完全理解影响时才使用。</td>
+</tr>
+</tbody>
+</table>
+<p>前两者的<strong>边界相同</strong>：都把 Codex
+限制在工作区内，区别只在于越界时由谁决定。<strong>Full
+Access</strong>直接消除安全边界，获取与你同等的用户权限。</p>
+<h3 id="2-为特定项目设置长期规则codexconfigtoml">2.
+为特定项目设置长期规则：<code>.codex/config.toml</code></h3>
+<p>如果某个项目需要固定、细粒度的权限，例如“允许修改项目文件，但不要读取
+<code>.env</code>”“只允许访问某个数据目录”或“联网只能访问指定网站”，可以在项目中使用
+<code>.codex/config.toml</code> 保存规则。之后在这个项目中启动 Codex
+时，它会读取这些项目级设置。</p>
+<p>这类配置只应放在你信任的项目中。不要直接复制自己看不懂的配置，也不要为了省去确认而给项目开放完全访问。</p>
+<p>不熟悉 TOML 语法时，不必先自己研究配置字段。直接把权限需求作为 Prompt
+告诉 Codex，让它先解释方案、再生成配置文件。例如：</p>
+<video controls width="100%">
+  <source src="assets/media/permission.mp4" type="video/mp4">
+  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="assets/media/permission.mp4">权限配置演示视频</a>。
+</video>
+
+<h2 id="6-goal-如何使用">6. <code>/goal</code> 如何使用</h2>
+<p><code>/goal</code> 是 Codex
+的<strong>长任务目标功能</strong>：它把一条
+objective（任务目标）保存到当前会话，并将其状态设为 active。此后 Codex
+会持续围绕这条目标工作；会话恢复后也能看到并继续该目标。</p>
+<p>它不是“提示词模板”，也不是让 Agent
+先写计划的命令。它做的事情很明确：<strong>为当前、已保存的 Codex
+会话设置一个持续执行的任务目标。</strong></p>
+<p>源码中的命令格式是：</p>
+<pre class="text"><code>/goal [&lt;objective&gt;|clear|edit|pause|resume]</code></pre>
+<p><img src="assets/images/goal.png" alt="/goal 命令界面" /></p>
+<ul>
+<li><code>/goal 完成订单页的日期范围筛选，并通过相关测试。</code>：设置并启动一个新目标。</li>
+<li><code>/goal</code>：查看当前目标、状态、已用时间和 token 用量。</li>
+<li><code>/goal pause</code>：暂停目标；<code>/goal resume</code>：继续目标。</li>
+<li><code>/goal edit</code>：修改目标文字；<code>/goal clear</code>：清除目标。</li>
+</ul>
+<p><code>/goal</code>
+只能用于<strong>已保存的会话</strong>，不能用于临时会话；目标文字不能为空，最长
+4,000 个字符。</p>
+<h3 id="如何写一份合格的目标命令">如何写一份合格的目标命令</h3>
+<p>一条合格的 <code>/goal</code> 命令，至少包含四个要素：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>要说清楚什么</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goal</strong></td>
+<td>最终要完成什么。</td>
+<td>为订单页面增加按日期范围筛选。</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Agent 需要先了解哪些代码、文件或现状。</td>
+<td>页面在 <code>src/pages/orders</code>；已有
+<code>DateRangePicker</code> 可以复用。</td>
+</tr>
+<tr>
+<td><strong>Constraints</strong></td>
+<td>哪些事情不能做，或必须遵守哪些边界。</td>
+<td>不新增依赖；不修改后端公开 API；保持现有中文文案。</td>
+</tr>
+<tr>
+<td><strong>Done when</strong></td>
+<td>怎样才算完成，必须做哪些验证和汇报。</td>
+<td>筛选正确影响列表；相关测试通过；报告修改文件、测试命令和结果。</td>
+</tr>
+</tbody>
+</table>
+<p>实际开发时，不必自己从零组织这些内容。把需求告诉
+Codex，让它根据当前项目帮你生成一条可直接使用的目标命令描述即可。</p>
+<h2 id="7-codex-插件系统">7. Codex 插件系统</h2>
+<p>运行
+<code>/skills</code>、<code>/mcp</code>、<code>/plugins</code>，可以查看当前
+Codex 已经安装了哪些额外能力。</p>
+<p><img src="assets/images/plugin.png" alt="查看已安装的插件" /></p>
+<h3 id="为什么-codex-需要插件系统">为什么 Codex 需要插件系统？</h3>
+<p>Codex
+本身已经能读写项目文件、运行命令和搜索资料；但有些事情需要接入项目以外的工具或服务。例如，让它读取
+PDF、操作浏览器、连接飞书管理文档，或使用公司已有的某个系统。这些额外能力通常由别人做好开发（按照skill、mcp
+tools、plugin方式发布给大家用），再安装到 Codex 中。</p>
+<h3 id="如何区分-skillmcpplugin">如何区分 Skill、MCP、Plugin？</h3>
+<p>对于初学者，最简单的理解是：它们都是为 Codex
+<strong>扩展能力的不同实现方式</strong>。从用户角度而言，我们不需要一开始把它们分得很细、一切从需求出发。</p>
+<ul>
+<li><p><strong>Skill</strong>
+可以简单理解为完成特定任务的一套固定工作流程：它把“操作手册 +
+可选的工具脚本、模板或参考资料”放在一起，让 Codex
+在遇到这类任务时按更可靠的步骤工作。例如本环境提供的 <strong>PDF
+skill</strong>：当需要读取、创建或审阅 PDF
+时，它会建议先提取文字，再把页面渲染成图片检查排版；生成或修改后还要复查是否有文字截断、表格重叠或乱码等问题。Skill
+的重点是“怎样把一类事情做好”。</p></li>
+<li><p><strong>MCP</strong>（Model Context Protocol）可以理解为给 Codex
+接上的“工具箱接口”：它让 Codex
+能调用外部服务或数据源，例如查询在线文档、操作浏览器、读取公司知识库或调用某个内部系统。以当前会话中的
+<strong>openaiDeveloperDocs</strong> MCP 为例，它向 Codex 提供了 5
+个工具：搜索 OpenAI 文档、读取指定文档页面、列出文档、列出 API
+端点，以及读取 API 的 OpenAPI 规范。不同 MCP
+提供的工具数量和权限各不相同；MCP 的重点是“能连接并调用什么”。</p></li>
+<li><p><strong>Plugin</strong>
+可以理解为可安装的“能力包”。它可以把一个或多个 Skills、MCP
+配置、命令、hooks、模板和其他配套设置打包分发，但并不要求每个插件都包含全部这些内容。比如输入
+<code>/plugins</code> 可看到可安装的 <strong>Build macOS
+Apps</strong>：它面向 macOS 原生应用开发，主要为 Codex
+补充相应的开发工作流和参考资料。Plugin
+的重点是“怎样把一组相关能力方便地安装、启用和管理”。</p></li>
+</ul>
+<p>在绝大多数情况下，你只需要熟悉两件事：</p>
+<ol type="1">
+<li><p><strong>寻找、安装（Skill、MCP、Plugin）到 Codex
+上面。</strong></p>
+<p>使用chatgpt搜索符合自己需求的相关的Skill、MCP、Plugin，拿到连接后直接交给Codex，让他帮你完成安全性检查、安装和测试。</p>
+<p>全局安装表示以后在任何文件夹启动 Codex
+都能使用；本地安装表示只在当前项目中生效。对于只对特定目录才需要使用的的（Skill、MCP、Plugin），让Codex安装到项目里面，不要安装到全局。</p></li>
+<li><p><strong>把自己的工作习惯，或者处理某一类任务的流水线固定为自己的Skill。</strong></p>
+<p>如果你经常重复同一套步骤，就不必每次都重新写一大段提示词。直接告诉
+Codex：“这是我处理这类任务的固定流程。请帮我把它整理成一个
+Skill放在全局/本地。”这样CODEX以后只要遇到相似流程，无需用户提醒，它会调用这个
+Skill，复用这套流程。</p></li>
+</ol>
+        </section>
+
+        <footer>
+          <p>认真阅读，慢慢练习。愿你和 Codex 的第一次协作顺利开始。</p>
+          <a href="#top">回到顶部 ↑</a>
+        </footer>
+      </main>
+    </div>
+    <div class="tools" aria-label="阅读设置">
+      <button class="tool-button" id="font-toggle" type="button" aria-label="切换正文字号">A<span>a</span></button>
+      <button class="tool-button" id="theme-toggle" type="button" aria-label="切换浅色模式">☼</button>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
