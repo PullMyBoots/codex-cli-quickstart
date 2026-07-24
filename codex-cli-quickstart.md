@@ -81,7 +81,7 @@ cd /path/to/your-project
 codex
 ```
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/start-codex.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/start-codex.mov">启动 Codex 演示视频</a>。
 </video>
@@ -96,7 +96,7 @@ codex
 
 在交互界面输入 `/model`，可以查看当前会话可选的模型与推理选项。具体项目取决于账号和版本。
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/model.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/model.mov">模型与推理强度演示视频</a>。
 </video>
@@ -146,7 +146,7 @@ codex
 
 ### 连接 IDE：`/ide`
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/cli.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/cli.mov">IDE 连接演示视频</a>。
 </video>
@@ -157,12 +157,12 @@ codex
 
 简单来说，会话是绑定在一个特定的文件夹里面的。在这个文件夹里面新建会话，就相当于在 ChatGPT 里面新建聊天。
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/session.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/session.mov">会话管理演示视频</a>。
 </video>
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/side.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/side.mov">Side 会话演示视频</a>。
 </video>
@@ -285,7 +285,7 @@ codex
 
 不熟悉 TOML 语法时，不必先自己研究配置字段。直接把权限需求作为 Prompt 告诉 Codex，让它先解释方案、再生成配置文件。例如：
 
-<video controls width="100%">
+<video controls preload="metadata" width="100%">
   <source src="images/permission.mov" type="video/quicktime">
   你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/permission.mov">权限配置演示视频</a>。
 </video>
@@ -358,6 +358,5 @@ Codex 本身已经能读写项目文件、运行命令和搜索资料；但有�
 2. **把自己的工作习惯，或者处理某一类任务的流水线固定为自己的Skill。**
 
    如果你经常重复同一套步骤，就不必每次都重新写一大段提示词。直接告诉 Codex：“这是我处理这类任务的固定流程。请帮我把它整理成一个 Skill放在全局/本地。”这样CODEX以后只要遇到相似流程，无需用户提醒，它会调用这个 Skill，复用这套流程。
-
 
 
