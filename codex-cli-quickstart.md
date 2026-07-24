@@ -81,10 +81,10 @@ cd /path/to/your-project
 codex
 ```
 
-<video controls preload="metadata" width="100%">
-  <source src="images/start-codex.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/start-codex.mov">启动 Codex 演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1bfgY6MEHx&page=1&high_quality=1&danmaku=0" title="启动 Codex 演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1bfgY6MEHx/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
 ## 3. 基本交互
 
@@ -96,10 +96,10 @@ codex
 
 在交互界面输入 `/model`，可以查看当前会话可选的模型与推理选项。具体项目取决于账号和版本。
 
-<video controls preload="metadata" width="100%">
-  <source src="images/model.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/model.mov">模型与推理强度演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1puge6hEdt&page=1&high_quality=1&danmaku=0" title="模型与推理强度演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1puge6hEdt/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
 刚开始不用被一长串选项吓到。这里其实只需要理解两件事：**模型型号**，以及**推理强度**。
 
@@ -146,10 +146,10 @@ codex
 
 ### 连接 IDE：`/ide`
 
-<video controls preload="metadata" width="100%">
-  <source src="images/cli.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/cli.mov">IDE 连接演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1Auge6hEpM&page=1&high_quality=1&danmaku=0" title="IDE 连接演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1Auge6hEpM/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
 在支持的 IDE 集成已连接时，可用 `/ide` 查看或调整连接状态。启用后，Codex 知道你打开了什么文件，选中了哪些位置（仅支持IDE原生支持的文件类型，比如文本文件和代码文件，不支持pdf、pptx、word等文件）。
 
@@ -157,15 +157,15 @@ codex
 
 简单来说，会话是绑定在一个特定的文件夹里面的。在这个文件夹里面新建会话，就相当于在 ChatGPT 里面新建聊天。
 
-<video controls preload="metadata" width="100%">
-  <source src="images/session.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/session.mov">会话管理演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1Auge6hErA&page=1&high_quality=1&danmaku=0" title="会话管理演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1Auge6hErA/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
-<video controls preload="metadata" width="100%">
-  <source src="images/side.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/side.mov">Side 会话演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1Auge6hEWe&page=1&high_quality=1&danmaku=0" title="Side 会话演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1Auge6hEWe/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
 | 目的 | 命令 | 说明 |
 | --- | --- | --- |
@@ -285,10 +285,10 @@ codex
 
 不熟悉 TOML 语法时，不必先自己研究配置字段。直接把权限需求作为 Prompt 告诉 Codex，让它先解释方案、再生成配置文件。例如：
 
-<video controls preload="metadata" width="100%">
-  <source src="images/permission.mov" type="video/quicktime">
-  你的 Markdown 阅读器不支持内嵌视频，请直接打开 <a href="images/permission.mov">权限配置演示视频</a>。
-</video>
+<div class="bili-video">
+  <iframe src="https://player.bilibili.com/player.html?bvid=BV1Auge6hE2A&page=1&high_quality=1&danmaku=0" title="权限配置演示视频" loading="lazy" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+  <p>无法播放？<a href="https://www.bilibili.com/video/BV1Auge6hE2A/" target="_blank" rel="noopener">前往 B 站观看</a>。</p>
+</div>
 
 
 
@@ -358,5 +358,4 @@ Codex 本身已经能读写项目文件、运行命令和搜索资料；但有�
 2. **把自己的工作习惯，或者处理某一类任务的流水线固定为自己的Skill。**
 
    如果你经常重复同一套步骤，就不必每次都重新写一大段提示词。直接告诉 Codex：“这是我处理这类任务的固定流程。请帮我把它整理成一个 Skill放在全局/本地。”这样CODEX以后只要遇到相似流程，无需用户提醒，它会调用这个 Skill，复用这套流程。
-
 

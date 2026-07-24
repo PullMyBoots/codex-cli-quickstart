@@ -58,6 +58,9 @@ a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; 
 .tutorial pre code { padding: 0; color: #e9ece7; background: none; font-size: .82em; }
 .tutorial img { display: block; width: 100%; max-width: 100%; height: auto; margin: 32px 0; border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 14px 44px rgba(0,0,0,.18); }
 .tutorial video { display: block; width: 100%; max-height: min(78vh, 800px); margin: 32px 0; border: 1px solid var(--line); border-radius: 12px; background: #060809; }
+.bili-video { margin: 32px 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #060809; }
+.bili-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.bili-video p { margin: 0; padding: 10px 14px; color: var(--muted); font-size: .86em; }
 .tutorial table { display: block; overflow-x: auto; width: 100%; margin: 30px 0; border-collapse: collapse; font-family: Inter, "PingFang SC", sans-serif; font-size: .84em; line-height: 1.6; }
 .tutorial th, .tutorial td { min-width: 120px; padding: 13px 14px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .tutorial th { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: .93em; }
